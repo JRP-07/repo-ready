@@ -52,6 +52,21 @@ Use `./install.sh all` for every tool, and `--project path/to/project` to instal
 
 The skill is a plain `SKILL.md` folder following the [Agent Skills](https://agentskills.io) format, so any other tool that reads that format can use `skills/repo-ready/` as is.
 
+## Usage
+
+**Requirements:** `git` and `bash` (Linux, macOS, or Git Bash/WSL on Windows). The [GitHub CLI](https://cli.github.com) (`gh`) is optional: without it the assistant tells you the steps to do on github.com.
+
+1. Open your AI tool in the project folder you want to publish.
+2. Ask in your own words, in English or Spanish. For example:
+   - *"I want to upload this project to GitHub as open source"*
+   - *"Is this repo safe to make public?"*
+   - *"Prepare this for my portfolio"*
+   - *"Back this up to a private repo"*
+3. The skill starts on its own when the request matches. To call it explicitly: `/repo-ready` in Claude Code (`/repo-ready:repo-ready` if you installed the plugin), or mention "repo-ready" in Cursor, Copilot, Codex or Gemini CLI.
+4. Answer its questions (what kind of repo, who wrote the code) and approve or reject each step. It reports what it found and what it changed at the end.
+
+**Uninstall:** `/plugin uninstall repo-ready@repo-ready` in Claude Code, or delete the `repo-ready` folder from the tool's skills folder in the table above.
+
 ## The scanner on its own
 
 `scan.sh` also works on its own, without any AI tool. It needs `bash` and `git`, and uses [gitleaks](https://github.com/gitleaks/gitleaks) as well if it is installed.

@@ -52,6 +52,21 @@ Usa `./install.sh all` para todas, y `--project ruta/al/proyecto` para instalarl
 
 La skill es una carpeta `SKILL.md` normal en formato [Agent Skills](https://agentskills.io), así que cualquier otra herramienta que lea ese formato puede usar `skills/repo-ready/` tal cual.
 
+## Uso
+
+**Requisitos:** `git` y `bash` (Linux, macOS, o Git Bash/WSL en Windows). La [CLI de GitHub](https://cli.github.com) (`gh`) es opcional: sin ella, el asistente te dice los pasos para hacerlo en github.com.
+
+1. Abre tu herramienta de IA en la carpeta del proyecto que quieres publicar.
+2. Pídelo con tus palabras, en español o en inglés. Por ejemplo:
+   - *"Quiero subir este proyecto a GitHub como open source"*
+   - *"¿Es seguro hacer público este repo?"*
+   - *"Prepara esto para mi portafolio"*
+   - *"Respalda esto en un repo privado"*
+3. La skill se activa sola cuando la petición encaja. Para llamarla a propósito: `/repo-ready` en Claude Code (`/repo-ready:repo-ready` si la instalaste como plugin), o menciona "repo-ready" en Cursor, Copilot, Codex o Gemini CLI.
+4. Responde sus preguntas (qué tipo de repo, quién escribió el código) y aprueba o rechaza cada paso. Al final te dice qué encontró y qué cambió.
+
+**Desinstalar:** `/plugin uninstall repo-ready@repo-ready` en Claude Code, o borra la carpeta `repo-ready` de la carpeta de skills de tu herramienta (ver la tabla de arriba).
+
 ## El escáner por separado
 
 `scan.sh` también funciona solo, sin ninguna herramienta de IA. Necesita `bash` y `git`, y usa además [gitleaks](https://github.com/gitleaks/gitleaks) si lo tienes instalado.
