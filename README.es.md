@@ -62,6 +62,21 @@ bash skills/repo-ready/scripts/scan.sh ruta/al/proyecto
 
 Muestra los hallazgos con las claves ocultas y termina con código `1` cuando hay algo que corregir antes de subir, así que sirve en CI o en un hook de pre-push.
 
+```
+== Secrets in current files
+config.py:4  hardcoded-credential  password = "supe…"
+
+== Secrets in git history (all commits)
+config.py (history, 1 commits, e.g. 2fa693a)  google-api-key  AIza…
+
+== Commit emails
+personal emails exposed in history: 1
+
+== Summary
+high: 4   warnings: 3
+Do not publish until every high finding is fixed.
+```
+
 ## Límites
 
 El escáner usa patrones: puede no detectar claves con formatos raros y marcar texto inofensivo. Úsalo como primer filtro, no como garantía. Una clave que llegó a subirse hay que revocarla, aunque luego se borre del historial.
