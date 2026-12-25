@@ -1,12 +1,12 @@
 # repo-ready
 
-Una skill para [Claude Code](https://claude.com/claude-code) que deja un proyecto listo para GitHub, de forma segura y bien hecha, ya sea **open source**, una **pieza de portfolio pública** o un **repo privado**.
+Una [Agent Skill](https://agentskills.io) para **Claude Code, Cursor, GitHub Copilot, OpenAI Codex y Gemini CLI** que deja un proyecto listo para GitHub, de forma segura y bien hecha, ya sea **open source**, una **pieza de portfolio pública** o un **repo privado**.
 
 [Read in English](README.md)
 
 ## Qué hace
 
-Pídele a Claude algo como *"quiero subir este proyecto a GitHub"*, *"quiero hacerlo open source"* o *"¿es seguro hacer público este repo?"* y la skill sigue siete fases:
+Pídele a tu asistente de IA algo como *"quiero subir este proyecto a GitHub"*, *"quiero hacerlo open source"* o *"¿es seguro hacer público este repo?"* y la skill sigue siete fases:
 
 1. **¿Qué tipo de repo?** Open source, portfolio o privado, y si el proyecto puede ir ahí: autoría, código de un empleo o cliente, tareas de clase, coautores, recursos de terceros, datos personales y riesgos de mal uso.
 2. **Escaneo.** Ejecuta `scan.sh` sobre los archivos y todo el historial de git: claves de API y tokens, llaves privadas, archivos `.env`, bases de datos, emails personales en los commits, rutas personales, archivos grandes y restos.
@@ -21,27 +21,40 @@ Pídele a Claude algo como *"quiero subir este proyecto a GitHub"*, *"quiero hac
 6. **Publicar.** Crea el repo o cambia su visibilidad con `gh`, solo cuando dices que sí.
 7. **Qué sigue.** Good first issues y releases para open source; fijarlo en tu perfil, una demo en vivo y un post de LinkedIn para portfolio; CI y manejo de claves compartidas para un repo privado de equipo.
 
-Claude nunca hace push, reescribe historial, crea repos ni cambia la visibilidad sin preguntarte antes.
+El asistente nunca hace push, reescribe historial, crea repos ni cambia la visibilidad sin preguntarte antes.
 
 ## Instalación
 
-Como plugin, desde Claude Code:
+**Claude Code**, como plugin:
 
 ```
 /plugin marketplace add JRP-07/repo-ready
 /plugin install repo-ready@repo-ready
 ```
 
-O copia la carpeta de la skill a mano:
+**Cualquier herramienta compatible**, con el instalador:
 
 ```bash
 git clone https://github.com/JRP-07/repo-ready.git
-cp -r repo-ready/skills/repo-ready ~/.claude/skills/
+cd repo-ready
+./install.sh cursor copilot
 ```
+
+| Herramienta | Nombre en `./install.sh` | Se instala para tu usuario en | Con `--project CARPETA` |
+|---|---|---|---|
+| Claude Code | `claude` | `~/.claude/skills/` | `.claude/skills/` |
+| Cursor | `cursor` | `~/.cursor/skills/` | `.cursor/skills/` |
+| GitHub Copilot (VS Code, CLI) | `copilot` | `~/.copilot/skills/` | `.github/skills/` |
+| OpenAI Codex | `codex` | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `gemini` | `~/.gemini/skills/` | `.gemini/skills/` |
+
+Usa `./install.sh all` para todas, y `--project ruta/al/proyecto` para instalarla solo en un proyecto (sube esa carpeta al repo para compartirla con tu equipo). Para actualizar, haz `git pull` y vuelve a ejecutar el instalador.
+
+La skill es una carpeta `SKILL.md` normal en formato [Agent Skills](https://agentskills.io), así que cualquier otra herramienta que lea ese formato puede usar `skills/repo-ready/` tal cual.
 
 ## El escáner por separado
 
-`scan.sh` también funciona sin Claude. Necesita `bash` y `git`, y usa además [gitleaks](https://github.com/gitleaks/gitleaks) si lo tienes instalado.
+`scan.sh` también funciona solo, sin ninguna herramienta de IA. Necesita `bash` y `git`, y usa además [gitleaks](https://github.com/gitleaks/gitleaks) si lo tienes instalado.
 
 ```bash
 bash skills/repo-ready/scripts/scan.sh ruta/al/proyecto

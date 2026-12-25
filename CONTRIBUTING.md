@@ -17,7 +17,7 @@ Thanks for wanting to help. Issues and pull requests are welcome in English or S
 
 ## Testing a change to the skill
 
-Copy `skills/repo-ready` to `~/.claude/skills/`, open Claude Code in a test project and ask it to prepare the project for open source.
+Run `./install.sh --project <a test project> claude` (or `cursor`, `copilot`…), open that tool in the test project and ask it to prepare the project for GitHub.
 
 ## Pull requests
 

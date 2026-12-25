@@ -1,12 +1,12 @@
 # repo-ready
 
-A [Claude Code](https://claude.com/claude-code) skill that gets a project ready for GitHub, safely and properly, whether it will be **open source**, a **public portfolio piece** or a **private repo**.
+An [Agent Skill](https://agentskills.io) for **Claude Code, Cursor, GitHub Copilot, OpenAI Codex and Gemini CLI** that gets a project ready for GitHub, safely and properly, whether it will be **open source**, a **public portfolio piece** or a **private repo**.
 
 [Leer en español](README.es.md)
 
 ## What it does
 
-Ask Claude something like *"I want to upload this project to GitHub"*, *"open source this"* or *"is this safe to make public?"* and the skill walks through seven phases:
+Ask your AI assistant something like *"I want to upload this project to GitHub"*, *"open source this"* or *"is this safe to make public?"* and the skill walks through seven phases:
 
 1. **What kind of repo?** Open source, portfolio or private, and whether the project can go there: authorship, employer or client code, class assignments, co-authors, third-party assets, personal data, misuse risks.
 2. **Scan.** Runs `scan.sh` over the files and the whole git history: API keys and tokens, private keys, `.env` files, databases, personal emails in commits, personal paths, large files and leftovers.
@@ -21,27 +21,40 @@ Ask Claude something like *"I want to upload this project to GitHub"*, *"open so
 6. **Publish.** Creates the repo or changes its visibility with `gh`, only after you say yes.
 7. **What next.** Good first issues and releases for open source; pinning, a live demo and a LinkedIn post for a portfolio; CI and shared secrets for a private team repo.
 
-Claude never pushes, rewrites history, creates a repository or changes visibility without asking first.
+The assistant never pushes, rewrites history, creates a repository or changes visibility without asking first.
 
 ## Install
 
-As a plugin, from Claude Code:
+**Claude Code**, as a plugin:
 
 ```
 /plugin marketplace add JRP-07/repo-ready
 /plugin install repo-ready@repo-ready
 ```
 
-Or copy the skill folder by hand:
+**Any supported tool**, with the installer:
 
 ```bash
 git clone https://github.com/JRP-07/repo-ready.git
-cp -r repo-ready/skills/repo-ready ~/.claude/skills/
+cd repo-ready
+./install.sh cursor copilot
 ```
+
+| Tool | `./install.sh` name | Installed for your user in | With `--project DIR` |
+|---|---|---|---|
+| Claude Code | `claude` | `~/.claude/skills/` | `.claude/skills/` |
+| Cursor | `cursor` | `~/.cursor/skills/` | `.cursor/skills/` |
+| GitHub Copilot (VS Code, CLI) | `copilot` | `~/.copilot/skills/` | `.github/skills/` |
+| OpenAI Codex | `codex` | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `gemini` | `~/.gemini/skills/` | `.gemini/skills/` |
+
+Use `./install.sh all` for every tool, and `--project path/to/project` to install it in one project only (commit that folder to share it with your team). Run the installer again after `git pull` to update.
+
+The skill is a plain `SKILL.md` folder following the [Agent Skills](https://agentskills.io) format, so any other tool that reads that format can use `skills/repo-ready/` as is.
 
 ## The scanner on its own
 
-`scan.sh` works without Claude too. It needs `bash` and `git`, and uses [gitleaks](https://github.com/gitleaks/gitleaks) as well if it is installed.
+`scan.sh` also works on its own, without any AI tool. It needs `bash` and `git`, and uses [gitleaks](https://github.com/gitleaks/gitleaks) as well if it is installed.
 
 ```bash
 bash skills/repo-ready/scripts/scan.sh path/to/project

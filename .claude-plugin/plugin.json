@@ -1,10 +1,10 @@
 {
   "name": "repo-ready",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Get a project ready for GitHub, as open source, a public portfolio piece or a private repo: leak scan, cleanup, commit identity, the right files and a next-steps plan.",
   "author": { "name": "José Rafael", "url": "https://github.com/JRP-07" },
   "homepage": "https://github.com/JRP-07/repo-ready",
   "repository": "https://github.com/JRP-07/repo-ready",
   "license": "MIT",
-  "keywords": ["github", "open-source", "portfolio", "secrets", "license", "readme", "skill"]
+  "keywords": ["github", "open-source", "portfolio", "secrets", "license", "readme", "skill", "agent-skills", "cursor", "copilot", "codex"]
 }
