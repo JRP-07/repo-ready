@@ -1,0 +1,11 @@
+{
+  "name": "repo-ready",
+  "owner": { "name": "José Rafael", "url": "https://github.com/JRP-07" },
+  "plugins": [
+    {
+      "name": "repo-ready",
+      "source": "./",
+      "description": "Get a project ready for GitHub: open source, public portfolio or private."
+    }
+  ]
+}
